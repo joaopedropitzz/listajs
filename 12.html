@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <input type="text" id="nomeInput" placeholder="Digite seu nome">
+  <button id="Buttonsalvar">Salvar</button>
+  <p id="salve"></p>
+</body>
+  <script>
+    const input = document.getElementById("nomeInput");
+        const button = document.getElementById("Buttonsalvar");
+        const salve = document.getElementById("salve");
+        const nomeSalvo = localStorage.getItem("nome");
+        if (nomeSalvo) {
+            salve.textContent = "Olá, " + nomeSalvo + "!";
+        }
+        button.addEventListener("click", function () {
+            const nome = input.value;
+            if (nome.trim() === "") {
+                alert("Digite um nome no campo");
+                return;
+            }
+            localStorage.setItem("nome", nome);
+            salve.textContent = "Olá, " + nome + "!";
+        });
+  </script>
+</body>
+</html> 

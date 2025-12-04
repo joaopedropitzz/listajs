@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O que é JavaScript?</title>
+</head>
+<body>
+    <h1 id="titulo">O que é JavaScript?</h1>    
+    <p id="paragrafo"> JS é uma linguagem de programação interpretada, para desenvolvimento web que é executada no navegador do client em um sandbox, que limita o acesso aos recursos do sistema operacional, fornecendo interfaces predefinidas. A motivação por traz do Javascript foi tornar as páginas web mais dinâmicas e interativas, sendo que na época o único meio de interação era por meio de links e formulários.
+    <br>Diferença entre execução no navegador e no servidor: A principal diferença está em que lado o programa é executado, enquanto no navegador o programa é executado no dispositivo do usuário, no servidor o código é rodado em uma máquina remota.
+    <br>Sandbox: sandbox é um ambiente seguro e isolado para execução de código, tendo como seu objetivo principal a segurança do usuário.
+    <br>Elementos globais, document, console e alert: objetos globais são responsáveis por interagir com a página web. O document representa a estrutura da página, o console fornece métodos e dados no console do navegador e o alert exibe uma caixa de diálogo com uma mensagem</p>
+    <p id ="clock"><span id="hora"></span><span id="minuto"></span><span id="segundo"></span><span id="ms"></span></p>
+    <button onclick="continuar()">COMEÇAR</button>
+    <script>
+        console.log("É os guri")
+        // alert("salve")
+        document.getElementById("hora").innerHTML = "Hora atual: " + new Date ().toLocaleTimeString();   
+        let i;
+        function continuar(){ 
+            if(i ==null){
+                i = setInterval(() =>{
+            let hora = new Date();
+            document.getElementById("hora").innerHTML = hora.getHours();
+            document.getElementById("minuto").innerHTML = ":" + hora.getMinutes();
+            document.getElementById("segundo").innerHTML = ":" + hora.getSeconds();
+            document.getElementById("ms").innerHTML = ":" + hora.getMilliseconds();
+        }, 1);
+        comecar.innerHTML="PARAR"        
+            }
+            else{
+                clearInterval(i);
+                i= null;
+                comecar.innerHTML="CONTINUAR"
+            }          
+            console.log(i);
+        }
+    </script>
+</body>
+</html>
